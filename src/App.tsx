@@ -692,6 +692,7 @@ function ErpShell() {
     return (
       <div className="lock-screen">
         <div className="lock-card">
+          <img src="./crest.jpg" alt="NSN Farms crest" width={1376} height={768} style={{ width: "100%", height: "auto", borderRadius: 10, marginBottom: 12 }} />
           <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#1B4332" }}>
             <Lock size={22} />
             <h2 style={{ margin: 0 }}>
