@@ -43,3 +43,15 @@ export function profitPerAcre(db: ErpDatabase, by: "block" | "crop", from: strin
     .map((r) => ({ ...r, perAcre: r.profit / r.acres }))
     .sort((a, b) => b.perAcre - a.perAcre);
 }
+
+/** Monthly run-rate from the last 90 days, used as a simple forecast. Salaries come from active monthly employees. */
+export function cashFlowForecast(db: ErpDatabase, today: string) {
+  const from = new Date(Date.parse(today) - 89 * 86400000).toISOString().slice(0, 10);
+  const recent = (r: { date: string }) => r.date >= from && r.date <= today;
+  const sum = (values: number[]) => values.reduce((a, b) => a + (b || 0), 0);
+  const income = sum(db.revenues.filter(recent).map((r) => r.amount)) / 3;
+  const expenses = sum(db.expenses.filter(recent).map((e) => e.amount)) / 3;
+  const wages = sum(db.attendance.filter(recent).map((a) => a.lockedWage)) / 3;
+  const salaries = sum(db.employees.filter((e) => e.active && e.payType === "monthly").map((e) => e.monthlySalary ?? 0));
+  return { income, expenses, wages, salaries, net: income - expenses - wages - salaries };
+}
