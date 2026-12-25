@@ -60,6 +60,7 @@ import {
 import { QuickEntryModal } from "./QuickEntryModal";
 import { auditFarmData } from "./dataQuality";
 import { OpsHub } from "./OpsHub";
+import { IrrigationPanel } from "./IrrigationPanel";
 import { MoneyPanel } from "./MoneyPanel";
 import { TodayPanel } from "./TodayPanel";
 import { DEFAULT_GEMINI_MODEL, diagnoseCropIssueImage } from "./aiClient";
@@ -4094,6 +4095,7 @@ function ErpShell() {
         )}
 
         {/* REPORTS — ENTERPRISE REPORTING CENTER */}
+        {tab === "crops" && <IrrigationPanel db={db} language={language} onSave={setDb} />}
         {tab === "reports" && <MoneyPanel db={db} language={language} />}
         {tab === "reports" && dashboard && balanceSheet && enterpriseReports && (
           <>

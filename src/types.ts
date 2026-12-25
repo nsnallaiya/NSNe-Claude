@@ -71,7 +71,13 @@ export interface Crop {
   isProtected?: boolean;
 }
 
+export interface IrrigationPlan {
+  everyDays?: number;
+  sowingDays?: number[];
+  lastDone?: string;
+}
 export interface CultivationCycle {
+  irrigation?: IrrigationPlan;
   id: string;
   cropId: string;
   cropNameSnapshot: string;
