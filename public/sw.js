@@ -1,4 +1,4 @@
-const CACHE_NAME = "nsn-farms-erp-v3.0.0-dev.11";
+const CACHE_NAME = "nsn-farms-erp-v3.0.0-dev.12";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,8 @@ const CORE_ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./favicon.png",
-  "./crest.jpg"
+  "./crest.jpg",
+  "./apple-touch-icon-nsn.png"
 ];
 
 self.addEventListener("install", (event) => {
