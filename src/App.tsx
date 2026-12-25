@@ -2135,6 +2135,7 @@ function ErpShell() {
         )}
 
         {tab === "dashboard" && <div className="card" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap",borderLeft:"5px solid #b7e56a"}}><div><div style={{fontSize:"1.35rem",fontWeight:900,letterSpacing:".12em",color:"var(--brand)"}}>NSN FARMS</div><div className="muted">{t("farmManagement", language)}</div></div><button className="btn-secondary" onClick={()=>setTab("menu")}><MenuIcon size={16}/> All modules</button></div>}
+        {tab === "dashboard" && <img src="./crest.jpg" alt="NSN Farms crest" width={1376} height={768} style={{ width: "100%", height: "auto", borderRadius: 12, marginBottom: 12 }} />}
         {tab === "dashboard" && <TodayPanel db={db} language={language} onOpen={setTab} />}
         {tab === "menu" && <section className="card"><h2 className="card-title">NSN FARMS · All Modules</h2><p className="muted">{t("allModules", language)}</p><div className="module-hub">{navItems.filter(x=>x.key!=="menu").map(item=><button type="button" className="module-hub-item" key={item.key} onClick={()=>setTab(item.key)}>{item.icon}<span>{item.label}</span><span className="module-hub-arrow">›</span></button>)}</div></section>}
         {notice && (
