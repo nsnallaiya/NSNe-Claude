@@ -1,10 +1,10 @@
-const CACHE_NAME = "nsn-farms-erp-v3.0.0-dev.12";
+const CACHE_NAME = "nsn-farms-erp-v3.0.0-dev.13";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
+  "./nsn-app.webmanifest",
+  "./nsn-icon-192.png",
+  "./nsn-icon-512.png",
   "./favicon.png",
   "./crest.jpg",
   "./apple-touch-icon-nsn.png"
